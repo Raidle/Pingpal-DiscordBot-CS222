@@ -1,0 +1,1 @@
+#parse user input for time and title, maybe use AI
