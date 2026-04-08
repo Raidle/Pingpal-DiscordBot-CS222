@@ -37,4 +37,5 @@ async def on_ready():
     synced = await bot.tree.sync()
     print(f"Synced {len(synced)} slash commands")
     
-bot.run(os.getenv("DISCORD_TOKEN"))
+# bot.run(os.getenv("DISCORD_TOKEN"))
+bot.close()
