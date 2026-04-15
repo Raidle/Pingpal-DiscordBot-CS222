@@ -2,7 +2,7 @@
 #enable/disable recurring feature
 
 import discord
-from discor.ext import commands, tasks
+from discord.ext import commands, tasks
 from datetime import datetime
 
 from database import init_db
@@ -17,18 +17,18 @@ class Reminders(commands.Cog):
     self.reminder_loop.cancel()
 
   async def send_reminder_message(self, channel_id, user_id, message):
-  channel = self.bot.get_channel(int(channel_id))
+    channel = self.bot.get_channel(int(channel_id))
 
-  if channel is None:
+    if channel is None:
+      try:
+        channel = await self.bot.fetch_channel(int(channel_id))
+      except Exception:
+        return
+    
     try:
-      channel = await self.bot.fetch_channel(int(channel_id))
+      await channel.send(f" Reminder <@{user_id}>: {message}")
     except Exception:
-      return
-  
-  try:
-    await channel.send(f" Reminder <@{user_id}>: {message}")
-  except Exception:
-    pass
+      pass
 
 @tasks.loop(seconds=30)
 async def reminder_loop(self):
