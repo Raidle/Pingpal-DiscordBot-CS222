@@ -56,6 +56,85 @@ def init_db():
     conn.commit()
     conn.close()
 
+def add_reminder(user_id, channel_id, message, remind_at):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        INSERT INTO reminders (user_id, channel_id, message, remind_at, created_at, sent)
+        VALUES (?, ?, ?, ?, ?, 0)
+    """, (
+        str(user_id),
+        str(channel_id),
+        message,
+        remind_at,
+        datetime.now().isoformat()
+    ))
+
+    reminder_id = cursor.lastrowid
+    conn.commit()
+    conn.close()
+    return reminder_id
+
+
+def get_due_reminders(current_time):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT * FROM reminders
+        WHERE sent = 0 AND remind_at <= ?
+        ORDER BY remind_at ASC
+    """, (current_time,))
+
+    rows = cursor.fetchall()
+    conn.close()
+    return [dict(row) for row in rows]
+
+
+def get_user_reminders(user_id):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT * FROM reminders
+        WHERE user_id = ? AND sent = 0
+        ORDER BY remind_at ASC
+    """, (str(user_id),))
+
+    rows = cursor.fetchall()
+    conn.close()
+    return [dict(row) for row in rows]
+
+
+def mark_reminder_sent(reminder_id):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        UPDATE reminders
+        SET sent = 1
+        WHERE id = ?
+    """, (reminder_id,))
+
+    conn.commit()
+    conn.close()
+
+
+def delete_reminder(reminder_id, user_id):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        DELETE FROM reminders
+        WHERE id = ? AND user_id = ?
+    """, (reminder_id, str(user_id)))
+
+    deleted = cursor.rowcount > 0
+    conn.commit()
+    conn.close()
+    return deleted
+
 
 if __name__ == "__main__":
     init_db()
