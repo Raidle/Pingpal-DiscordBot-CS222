@@ -135,6 +135,167 @@ def delete_reminder(reminder_id, user_id):
     conn.close()
     return deleted
 
+def add_recurring_reminder(user_id, channel_id, message, frequency, next_run):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        INSERT INTO recurring_reminders
+        (user_id, channel_id, message, frequency, next_run, created_at, active)
+        VALUES (?, ?, ?, ?, ?, ?, 1)
+    """, (
+        str(user_id),
+        str(channel_id),
+        message,
+        frequency,
+        next_run,
+        datetime.now().isoformat()
+    ))
+
+    recurring_id = cursor.lastrowid
+    conn.commit()
+    conn.close()
+    return recurring_id
+
+
+def get_due_recurring_reminders(current_time):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT * FROM recurring_reminders
+        WHERE active = 1 AND next_run <= ?
+        ORDER BY next_run ASC
+    """, (current_time,))
+
+    rows = cursor.fetchall()
+    conn.close()
+    return [dict(row) for row in rows]
+
+
+def get_user_recurring_reminders(user_id):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT * FROM recurring_reminders
+        WHERE user_id = ? AND active = 1
+        ORDER BY next_run ASC
+    """, (str(user_id),))
+
+    rows = cursor.fetchall()
+    conn.close()
+    return [dict(row) for row in rows]
+
+
+def update_recurring_next_run(reminder_id, next_run):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        UPDATE recurring_reminders
+        SET next_run = ?
+        WHERE id = ?
+    """, (next_run, reminder_id))
+
+    conn.commit()
+    conn.close()
+
+
+def deactivate_recurring_reminder(reminder_id, user_id):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        UPDATE recurring_reminders
+        SET active = 0
+        WHERE id = ? AND user_id = ?
+    """, (reminder_id, str(user_id)))
+
+    updated = cursor.rowcount > 0
+    conn.commit()
+    conn.close()
+    return updated
+
+def add_task(user_id, task_text, due_date=None):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        INSERT INTO tasks (user_id, task_text, due_date, completed, created_at)
+        VALUES (?, ?, ?, 0, ?)
+    """, (
+        str(user_id),
+        task_text,
+        due_date,
+        datetime.now().isoformat()
+    ))
+
+    task_id = cursor.lastrowid
+    conn.commit()
+    conn.close()
+    return task_id
+
+
+def get_user_tasks(user_id, include_completed=False):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    if include_completed:
+        cursor.execute("""
+            SELECT * FROM tasks
+            WHERE user_id = ?
+            ORDER BY
+                CASE WHEN due_date IS NULL THEN 1 ELSE 0 END,
+                due_date ASC,
+                created_at ASC
+        """, (str(user_id),))
+    else:
+        cursor.execute("""
+            SELECT * FROM tasks
+            WHERE user_id = ? AND completed = 0
+            ORDER BY
+                CASE WHEN due_date IS NULL THEN 1 ELSE 0 END,
+                due_date ASC,
+                created_at ASC
+        """, (str(user_id),))
+
+    rows = cursor.fetchall()
+    conn.close()
+    return [dict(row) for row in rows]
+
+
+def complete_task(task_id, user_id):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        UPDATE tasks
+        SET completed = 1
+        WHERE id = ? AND user_id = ?
+    """, (task_id, str(user_id)))
+
+    updated = cursor.rowcount > 0
+    conn.commit()
+    conn.close()
+    return updated
+
+
+def delete_task(task_id, user_id):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        DELETE FROM tasks
+        WHERE id = ? AND user_id = ?
+    """, (task_id, str(user_id)))
+
+    deleted = cursor.rowcount > 0
+    conn.commit()
+    conn.close()
+    return deleted
+
+
 
 if __name__ == "__main__":
     init_db()
