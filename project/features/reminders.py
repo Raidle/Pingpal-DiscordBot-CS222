@@ -5,6 +5,17 @@ from datetime import datetime
 
 import discord
 from discord.ext import commands, tasks
+from datetime import datetime
+
+# Import all the database functions we actually need
+from database import (
+    add_reminder,
+    get_due_reminders,
+    get_user_reminders,
+    mark_reminder_sent,
+    delete_reminder
+)
+from utilities.parser import parse_reminder
 
 from database import (init_db, add_reminder, get_due_reminders, get_user_reminders, mark_reminder_sent, delete_reminder,)
 
@@ -119,4 +130,4 @@ class Reminders(commands.Cog):
       "` !deletereminder` - delete a reminder\n"
       )  
 async def setup(bot):
-  await bot.add_cog(Reminders(bot))
+    await bot.add_cog(Reminders(bot))

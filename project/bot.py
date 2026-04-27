@@ -3,6 +3,7 @@ from discord.ext import commands
 import os
 import asyncio
 from dotenv import load_dotenv
+from database import init_db
 
 # .env
 load_dotenv()
@@ -25,6 +26,8 @@ COGS = [
 @bot.event
 async def on_ready():
     print(f'We have logged in as {bot.user}')
+    
+    init_db() 
 
     for cog in COGS:
         try:
@@ -46,5 +49,5 @@ async def on_command_error(ctx, error):
 
 
 
-bot.run(os.getenv("DISCORD_TOKEN"))
+bot.run(token)
 # close = bot.close()
