@@ -19,7 +19,7 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 COGS = [
     "features.reminders",
     # "features.recurring",
-    # "features.tasks",
+    "features.help",
     # "features.pomodoro",
 ]
 

@@ -44,16 +44,18 @@ def parse_reminder(text: str) -> Tuple[Optional[datetime], Optional[str]]:
     
     # parse for relative time (in X minutes/hours/days)
     relative_match = re.search(
-        r'\bin\s+(\d+)\s+(minutes?|hours?|days?)\b',
+        r'\bin\s+(\d+)\s+(seconds?|minutes?|hours?|days?)\b',  # ← add seconds?
         text,
         re.IGNORECASE
     )
-    
+
     if relative_match:
         amount = int(relative_match.group(1))
         unit = relative_match.group(2).lower()
-        
-        if 'minute' in unit:
+
+        if 'second' in unit:                                   # ← add this block
+            reminder_time = datetime.now() + timedelta(seconds=amount)
+        elif 'minute' in unit:
             reminder_time = datetime.now() + timedelta(minutes=amount)
         elif 'hour' in unit:
             reminder_time = datetime.now() + timedelta(hours=amount)
