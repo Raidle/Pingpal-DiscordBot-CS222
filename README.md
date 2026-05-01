@@ -1,9 +1,6 @@
 # Team-26.031 - PingPal
 
-PingPal is a Discord bot that lets you set reminders without leaving Discord.
-The idea came from wanting something lightweight — most of us already have
-Discord open, so why open another app just to set a reminder? You type a
-command, the bot saves it, and it pings you when the time comes.
+PingPal is a Discord bot that lets you set reminders without leaving Discord. The idea came from wanting something lightweight — most of us already have Discord open, so why open another app just to set a reminder? You type a command, the bot saves it, and it pings you when the time comes.
 
 ## Features
 - ⏰ One-time reminders with natural language input — `in 10 minutes`, `tomorrow at 3pm`, `next friday at 9am`
@@ -12,29 +9,17 @@ command, the bot saves it, and it pings you when the time comes.
 
 ## Technical Architecture
 
-Built with Python and `discord.py`. Each file has one job, and they talk to each other in a pretty simple chain.
+Built with Python and `discord.py`. Each file has one job, and they communicate in a pretty simple chain.
 
-- **`bot.py`** — starts everything. Loads the Cog files, initializes the
-  database, and syncs slash commands with Discord when the bot comes online.
+- **`bot.py`** — starts everything. Loads the Cog files, initializes the database, and syncs slash commands with Discord when the bot comes online.
 
-- **`database.py`** — all the SQLite stuff lives here. Functions like
-  `add_reminder`, `get_due_reminders`, and `mark_reminder_sent`. Nothing
-  Discord-specific, just data in and data out.
+- **`database.py`** — all the SQLite stuff lives here. Functions like `add_reminder`, `get_due_reminders`, and `mark_reminder_sent`—nothing Discord-specific, just data in and data out.
 
-- **`features/reminders.py`** — the main Cog. Handles the slash commands
-  (`/remindme`, `/myreminders`, `/deletereminder`) and runs a background loop
-  every 5 seconds that checks the database for reminders that are due and sends
-  them to the right channel.
+- **`features/reminders.py`** — the main Cog. Handles the slash commands (`/remindme`, `/myreminders`, `/deletereminder`) and runs a background loop every 5 seconds that checks the database for reminders that are due and sends them to the right channel.
 
-- **`utilities/parser.py`** — takes whatever the user typed and tries to pull
-  a datetime and a message out of it. Handles relative time (`in X minutes`),
-  absolute time (`at 3:00pm`), named days (`next friday`), tomorrow, and
-  standard date formats.
+- **`utilities/parser.py`** — takes whatever the user typed and tries to pull a datetime and a message out of it. Handles relative time (`in X minutes`), absolute time (`at 3:00pm`), named days (`next friday`), tomorrow, and standard date formats.
 
-- **`utilities/helpers.py`** — small utility functions used by reminders.py.
-  `format_datetime()` turns a datetime into something readable, and
-  `chunk_lines()` splits long lists into chunks under Discord's 2000 character
-  message limit.
+- **`utilities/helpers.py`** — small utility functions used by reminders.py. `format_datetime()` turns a datetime into something readable, and `chunk_lines()` splits long lists into chunks under Discord's 2000-character message limit.
 
 ## Installation
 
@@ -66,7 +51,7 @@ Built with Python and `discord.py`. Each file has one job, and they talk to each
    python bot.py
 ```
 
-When it starts you should see:
+When it starts, you should see:
 ```bash
   We have logged in as PingPal#XXXX
   ✓ Loaded features.reminders
@@ -87,7 +72,7 @@ When it starts you should see:
 
 | Name | Role |
 |---|---|
-| Eldiar | `bot.py` — bot setup, Cog loading, project integration |
+| Eldiar | `bot.py`, `help.py` — bot setup, Cog loading, project integration |
 | Dawn | `features/reminders.py` — slash commands and the background scheduling loop |
 | Rama | `database.py` — SQLite schema and all the read/write functions |
 | Will | `utilities/parser.py` — natural language time parsing |
