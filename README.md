@@ -68,9 +68,9 @@ Built with Python and `discord.py`. Each file has one job, and they talk to each
 
 When it starts you should see:
 ```bash
-We have logged in as PingPal#XXXX
-✓ Loaded features.reminders
-Synced 5 slash commands
+  We have logged in as PingPal#XXXX
+  ✓ Loaded features.reminders
+  Synced 5 slash commands
 ```
 
 ## Commands
