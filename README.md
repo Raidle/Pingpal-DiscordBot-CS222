@@ -51,14 +51,18 @@ other in a pretty simple chain.
    pip install -r requirements.txt
 ```
 3. Create a `.env` file in the project root
-   DISCORD_TOKEN=your_token_here
+```bash
+DISCORD_TOKEN=your_token_here
+```   
    
 4. Make sure these two empty files exist (Python needs them to treat the
    folders as packages):
-    features/init.py
-    utilities/init.py
+```bash
+features/init.py
+utilities/init.py
+```
    
-5. Run it
+6. Run it
 ```bash
    python bot.py
 ```
