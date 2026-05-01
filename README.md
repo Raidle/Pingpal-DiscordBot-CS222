@@ -12,8 +12,7 @@ command, the bot saves it, and it pings you when the time comes.
 
 ## Technical Architecture
 
-Built with Python and `discord.py`. Each file has one job and they talk to each
-other in a pretty simple chain.
+Built with Python and `discord.py`. Each file has one job, and they talk to each other in a pretty simple chain.
 
 - **`bot.py`** — starts everything. Loads the Cog files, initializes the
   database, and syncs slash commands with Discord when the bot comes online.
@@ -52,14 +51,14 @@ other in a pretty simple chain.
 ```
 3. Create a `.env` file in the project root
 ```bash
-DISCORD_TOKEN=your_token_here
+  DISCORD_TOKEN=your_token_here
 ```   
    
 4. Make sure these two empty files exist (Python needs them to treat the
    folders as packages):
 ```bash
-features/init.py
-utilities/init.py
+  features/init.py
+  utilities/init.py
 ```
    
 6. Run it
@@ -68,10 +67,11 @@ utilities/init.py
 ```
 
 When it starts you should see:
+```bash
 We have logged in as PingPal#XXXX
 ✓ Loaded features.reminders
 Synced 5 slash commands
-
+```
 
 ## Commands
 
