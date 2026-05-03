@@ -1,6 +1,6 @@
 # Team-26.031 - PingPal
 
-PingPal is a Discord bot that lets you set reminders without leaving Discord. The idea came from wanting something lightweight — most of us already have Discord open, so why open another app just to set a reminder? You type a command, the bot saves it, and it pings you when the time comes.
+PingPal is a Discord bot that lets you set reminders without leaving Discord. The idea came from wanting something lightweight; most of us already have Discord open, so why open another app just to set a reminder? You type a command, the bot saves it, and it pings you when the time comes.
 
 ## Features
 - ⏰ One-time reminders with natural language input — `in 10 minutes`, `tomorrow at 3pm`, `next friday at 9am`
@@ -34,24 +34,41 @@ Built with Python and `discord.py`. Each file has one job, and they communicate 
    source bot-env/bin/activate      # Windows: bot-env\Scripts\activate
    pip install -r requirements.txt
 ```
-3. Create a `.env` file in the project root
+3. Create a Discord bot and get your token
+   - Go to https://discord.com/developers/applications
+   - Click **New Application**, give it a name (e.g. PingPal)
+   - Go to the **Bot** tab on the left sidebar
+   - Click **Reset Token** and copy the token — you won't see it again
+   - On the same page, scroll down to **Privileged Gateway Intents** and enable:
+     - **Server Members Intent**
+     - **Message Content Intent**
+   - Click **Save Changes**
+
+4. Invite the bot to your Discord server
+   - Go to the **OAuth2** tab → **URL Generator**
+   - Under **Scopes**, check `bot` and `applications.commands`
+   - Under **Bot Permissions**, check `Send Messages`, `Read Message History`, and `Use Slash Commands`
+   - Copy the generated URL at the bottom and open it in your browser
+   - Select your server and click **Authorize**
+  
+5. Create a `.env` file in the project root
 ```bash
   DISCORD_TOKEN=your_token_here
 ```   
    
-4. Make sure these two empty files exist (Python needs them to treat the
+6. Make sure these two empty files exist (Python needs them to treat the
    folders as packages):
 ```bash
   features/init.py
   utilities/init.py
 ```
    
-6. Run it
+7. Run it
 ```bash
    python bot.py
 ```
 
-When it starts, you should see:
+8. When it starts, you should see:
 ```bash
   We have logged in as PingPal#XXXX
   ✓ Loaded features.reminders
