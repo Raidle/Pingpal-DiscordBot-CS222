@@ -19,7 +19,7 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 COGS = [
     "features.reminders",
     # "features.recurring",
-    "features.help",
+     "features.help",
     # "features.pomodoro",
 ]
 
@@ -46,7 +46,6 @@ async def on_ready():
 async def on_command_error(ctx, error):
     if isinstance(error, commands.CommandNotFound):
         await ctx.send("Unknown command!")
-
 
 
 bot.run(token)
